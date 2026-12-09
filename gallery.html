@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Gallery | Summit Infrastructure Limited</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0B2545;--gold:#C8962E;--cream:#F3EBDD;--text:#22303f;--muted:#5b6672}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:var(--text);background:#f6f7f9;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header a{color:#fff;text-decoration:none;font-weight:700}
+header .brand{letter-spacing:.15em;font-size:1.1rem}
+.wrap{max-width:1140px;margin:0 auto;padding:30px 20px}
+h1,h2{color:var(--navy)}
+.btn{display:inline-block;padding:10px 22px;border-radius:4px;font-weight:700;border:2px solid var(--gold);background:var(--gold);color:var(--navy);cursor:pointer;font-size:1rem}
+.btn.alt{background:transparent;color:#fff}
+.btn.sm{padding:5px 12px;font-size:.85rem}
+.btn.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.box{background:#fff;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:26px;max-width:420px;margin:40px auto}
+input,select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #ccd3da;border-radius:6px;font-size:1rem;font-family:inherit;background:#fff}
+label{font-weight:600;font-size:.9rem}
+.msg{color:#b3261e;font-size:.9rem;margin-bottom:10px;min-height:1.2em}
+.msg.ok{color:#1a7f37}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:20px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.card img,.card video,.card iframe{width:100%;height:230px;object-fit:cover;display:block;background:#000;border:0}
+.card .body{padding:14px 16px}
+.card h3{color:var(--navy);font-size:1.05rem}
+.card p{color:var(--muted);font-size:.9rem}
+.actions{display:flex;gap:8px;margin-top:10px}
+.admin{background:var(--cream);border-radius:10px;padding:22px;margin-top:20px}
+.hidden{display:none}
+.link{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">SUMMIT INFRASTRUCTURE LTD</a>
+  <div>
+    <span id="who" style="margin-right:12px;font-size:.9rem"></span>
+    <a href="index.html" style="margin-right:14px">Home</a>
+    <button id="logoutBtn" class="btn alt sm hidden">Logout</button>
+  </div>
+</header>
+
+<div id="authView" class="box">
+  <h2 id="authTitle">Login</h2>
+  <p style="color:var(--muted);margin-bottom:14px">Injira kugira ngo ubone amafoto na videos by'imishinga yacu.</p>
+  <label>Email</label>
+  <input id="email" type="email" autocomplete="email">
+  <label>Password (nibura inyuguti 6)</label>
+  <input id="password" type="password" autocomplete="current-password">
+  <div id="authMsg" class="msg"></div>
+  <button id="authBtn" class="btn" style="width:100%">Login</button>
+  <p style="margin-top:14px;font-size:.9rem">
+    <span id="toggleText">Nta konti ufite?</span>
+    <button id="toggleBtn" class="link">Iyandikishe</button>
+    &nbsp;|&nbsp;<button id="resetBtn" class="link">Wibagiwe password?</button>
+  </p>
+</div>
+
+<div id="galleryView" class="wrap hidden">
+  <span style="color:var(--gold);font-weight:700;letter-spacing:.18em;font-size:.8rem">OUR WORK</span>
+  <h1>Project Gallery</h1>
+
+  <div id="adminPanel" class="admin hidden">
+    <h2 style="font-size:1.2rem">Admin: Ongeraho ifoto cyangwa video</h2>
+    <label>Izina ry'umushinga</label>
+    <input id="mTitle" type="text" placeholder="Urugero: Topographic Survey">
+    <label>Aho wakorewe · Serivisi</label>
+    <input id="mLoc" type="text" placeholder="Urugero: Musanze · Land Surveying">
+    <label>Ubwoko</label>
+    <select id="mKind">
+      <option value="file">Ifoto cyangwa video (upload, max 50 MB)</option>
+      <option value="youtube">Video ya YouTube (link)</option>
+    </select>
+    <div id="fileRow"><label>Hitamo file</label><input id="mFile" type="file" accept="image/*,video/*"></div>
+    <div id="ytRow" class="hidden"><label>YouTube link</label><input id="mYt" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+    <div id="upMsg" class="msg"></div>
+    <button id="uploadBtn" class="btn">Upload</button>
+  </div>
+
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="hidden" style="margin-top:20px;color:var(--muted)">Nta mafoto cyangwa videos birashyirwaho.</p>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://izivvnbweceymlvivvnv.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_iSdnPAI3Ytf8Y8eOEjm7uw_ffcuAq7C";
+const ADMIN_EMAIL = "jeanbosconshimiyimana640@gmail.com";
+
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+const MAX_MB = 50;
+let mode = "login", isAdmin = false;
+
+function setMsg(el, text, ok){ el.textContent = text; el.className = "msg" + (ok ? " ok" : ""); }
+function esc(s){ const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+function ytId(u){
+  const m = u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+$("toggleBtn").onclick = () => {
+  mode = mode === "login" ? "signup" : "login";
+  $("authTitle").textContent = mode === "login" ? "Login" : "Iyandikishe";
+  $("authBtn").textContent = mode === "login" ? "Login" : "Create account";
+  $("toggleText").textContent = mode === "login" ? "Nta konti ufite?" : "Ufite konti?";
+  $("toggleBtn").textContent = mode === "login" ? "Iyandikishe" : "Login";
+  setMsg($("authMsg"), "");
+};
+
+$("authBtn").onclick = async () => {
+  setMsg($("authMsg"), "");
+  const email = $("email").value.trim(), password = $("password").value;
+  if (mode === "login") {
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) setMsg($("authMsg"), error.message.includes("Email not confirmed") ? "Banza wemeze email yawe (reba inbox)." : "Email cyangwa password si byo.");
+  } else {
+    const { data, error } = await sb.auth.signUp({ email, password });
+    if (error) setMsg($("authMsg"), error.message);
+    else if (!data.session) setMsg($("authMsg"), "Reba email yawe ukande link yo kwemeza, hanyuma ukore Login.", true);
+  }
+};
+
+$("resetBtn").onclick = async () => {
+  const email = $("email").value.trim();
+  if (!email) return setMsg($("authMsg"), "Banza wandike email yawe.");
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href });
+  setMsg($("authMsg"), error ? error.message : "Reba email yawe kugira ngo uhindure password.", !error);
+};
+
+$("logoutBtn").onclick = () => sb.auth.signOut();
+
+$("mKind").onchange = () => {
+  const yt = $("mKind").value === "youtube";
+  $("fileRow").classList.toggle("hidden", yt);
+  $("ytRow").classList.toggle("hidden", !yt);
+};
+
+sb.auth.onAuthStateChange((_e, session) => showFor(session));
+sb.auth.getSession().then(({ data }) => showFor(data.session));
+
+function showFor(session){
+  const user = session && session.user;
+  if (!user) {
+    $("authView").classList.remove("hidden");
+    $("galleryView").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden");
+    $("who").textContent = "";
+    return;
+  }
+  isAdmin = (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  $("authView").classList.add("hidden");
+  $("galleryView").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  $("adminPanel").classList.toggle("hidden", !isAdmin);
+  $("who").textContent = (isAdmin ? "Admin: " : "") + user.email;
+  load();
+}
+
+async function load(){
+  const { data: rows, error } = await sb.from("media").select("*").order("created_at", { ascending: false });
+  if (error) { $("grid").innerHTML = ""; return setMsg($("upMsg"), error.message); }
+  const paths = rows.filter(r => r.path).map(r => r.path);
+  const urls = {};
+  if (paths.length) {
+    const { data: signed } = await sb.storage.from("media").createSignedUrls(paths, 3600);
+    (signed || []).forEach(s => { urls[s.path] = s.signedUrl; });
+  }
+  render(rows, urls);
+}
+
+function render(rows, urls){
+  const grid = $("grid"); grid.innerHTML = "";
+  $("empty").classList.toggle("hidden", rows.length > 0);
+  rows.forEach(m => {
+    const el = document.createElement("div");
+    el.className = "card";
+    let media = "";
+    if (m.type === "image") media = `<img src="${urls[m.path] || ""}" alt="${esc(m.title)}" loading="lazy">`;
+    else if (m.type === "video") media = `<video src="${urls[m.path] || ""}" controls preload="metadata"></video>`;
+    else media = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(m.url)}" allowfullscreen loading="lazy"></iframe>`;
+    el.innerHTML = media + `<div class="body"><h3>${esc(m.title)}</h3><p>${esc(m.location)}</p>` +
+      (isAdmin ? `<div class="actions"><button class="btn sm" data-edit>Edit</button><button class="btn sm danger" data-del>Delete</button></div>` : "") + `</div>`;
+    if (isAdmin) {
+      el.querySelector("[data-edit]").onclick = async () => {
+        const t = prompt("Izina ry'umushinga:", m.title); if (t === null) return;
+        const l = prompt("Aho wakorewe · Serivisi:", m.location || ""); if (l === null) return;
+        const { error } = await sb.from("media").update({ title: t, location: l }).eq("id", m.id);
+        if (error) alert(error.message); else load();
+      };
+      el.querySelector("[data-del]").onclick = async () => {
+        if (!confirm("Urashaka gusiba iyi ngo?")) return;
+        if (m.path) await sb.storage.from("media").remove([m.path]);
+        const { error } = await sb.from("media").delete().eq("id", m.id);
+        if (error) alert(error.message); else load();
+      };
+    }
+    grid.appendChild(el);
+  });
+}
+
+$("uploadBtn").onclick = async () => {
+  const title = $("mTitle").value.trim(), location_ = $("mLoc").value.trim();
+  if (!title) return setMsg($("upMsg"), "Shyiramo izina ry'umushinga.");
+  $("uploadBtn").disabled = true; setMsg($("upMsg"), "Biri gushyirwaho...", true);
+  let row;
+  if ($("mKind").value === "youtube") {
+    const id = ytId($("mYt").value.trim());
+    if (!id) { $("uploadBtn").disabled = false; return setMsg($("upMsg"), "YouTube link ntiyumvikana."); }
+    row = { title, location: location_, type: "youtube", url: id };
+  } else {
+    const file = $("mFile").files[0];
+    if (!file) { $("uploadBtn").disabled = false; return setMsg($("upMsg"), "Hitamo file."); }
+    if (file.size > MAX_MB * 1024 * 1024) { $("uploadBtn").disabled = false; return setMsg($("upMsg"), "File irenze " + MAX_MB + " MB. Koresha YouTube link."); }
+    const path = Date.now() + "_" + file.name.replace(/[^\w.\-]/g, "_");
+    const { error } = await sb.storage.from("media").upload(path, file);
+    if (error) { $("uploadBtn").disabled = false; return setMsg($("upMsg"), error.message); }
+    row = { title, location: location_, type: file.type.startsWith("video") ? "video" : "image", path };
+  }
+  const { error } = await sb.from("media").insert(row);
+  $("uploadBtn").disabled = false;
+  if (error) return setMsg($("upMsg"), error.message);
+  $("mTitle").value = ""; $("mLoc").value = ""; $("mFile").value = ""; $("mYt").value = "";
+  setMsg($("upMsg"), "Byashyizweho neza.", true);
+  load();
+};
+</script>
+</body>
+</html>
