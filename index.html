@@ -171,7 +171,25 @@ footer b{color:var(--gold)}
 <main id="home">
 <div class="hero">
  <div class="wrap">
-  <h1>From Survey to <span>Structure.</span></h1>
+<h1><span id="typing-text"></span><span class="cursor">|</span></h1>
+   
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 1s ease-in-out;
+}
+
+.cursor {
+  color: #d5a12e;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
   <p>Civil engineering, land surveying and GIS under one roof. Accurate data, sound design and dependable delivery for projects across Rwanda.</p>
   <div class="actions">
    <a class="btn" href="#contact">Request a Quote</a>
@@ -330,7 +348,45 @@ footer b{color:var(--gold)}
 
 <a class="wa" id="waBtn" href="#" aria-label="Chat on WhatsApp">WA</a>
 
-<script>
+// HERO TYPING ANIMATION
+const words = [
+  "From Survey to Structure.",
+  "Engineering Rwanda's Future.",
+  "Precision in Every Project.",
+  "Building Tomorrow Today."
+];
+
+let wordIndex = 0;
+let letterIndex = 0;
+let deleting = false;
+
+const typing = document.getElementById("typing-text");
+
+function typeWords() {
+  if (!typing) return;
+
+  const word = words[wordIndex];
+
+  typing.textContent = deleting
+    ? word.substring(0, letterIndex--)
+    : word.substring(0, letterIndex++);
+
+  let speed = deleting ? 50 : 100;
+
+  if (!deleting && letterIndex > word.length) {
+    deleting = true;
+    speed = 1800;
+  } else if (deleting && letterIndex < 0) {
+    deleting = false;
+    letterIndex = 0;
+    wordIndex = (wordIndex + 1) % words.length;
+  }
+
+  setTimeout(typeWords, speed);
+}
+
+typeWords();
+
 /* EDIT THESE TWO LINES: WhatsApp number in international format, digits only (Rwanda = 250...) */
 var WHATSAPP = "250791380316";
 var YEAR = new Date().getFullYear();
