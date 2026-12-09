@@ -97,6 +97,18 @@ nav .btn{padding:9px 18px;font-size:.9rem;color:var(--navy)}
 .proj .body{padding:18px 20px}
 .proj h3{font-size:1.02rem;margin-bottom:4px}
 .proj p{font-size:.88rem;color:var(--muted)}
+  
+.proj .ph {
+  display: none;
+}
+
+.proj img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
 
 /* CONTACT */
 .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
@@ -245,9 +257,31 @@ footer b{color:var(--gold)}
   <h2>Featured Projects</h2>
   <p class="lead">Add your real project photos and details here as you complete them.</p>
   <div class="grid">
-   <div class="proj"><div class="ph">Project photo</div><div class="body"><h3>[Project name]</h3><p>[Location] &middot; [Service type]</p></div></div>
-   <div class="proj"><div class="ph">Project photo</div><div class="body"><h3>[Project name]</h3><p>[Location] &middot; [Service type]</p></div></div>
-   <div class="proj"><div class="ph">Project photo</div><div class="body"><h3>[Project name]</h3><p>[Location] &middot; [Service type]</p></div></div>
+  
+<div class="proj">
+  <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800" alt="Road Construction">
+  <div class="body">
+    <h3>Road Construction</h3>
+    <p>Rwanda · Road Infrastructure</p>
+  </div>
+</div>
+
+<div class="proj">
+  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800" alt="Building Construction">
+  <div class="body">
+    <h3>Building Construction</h3>
+    <p>Rwanda · Building Works</p>
+  </div>
+</div>
+
+<div class="proj">
+  <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800" alt="Infrastructure">
+  <div class="body">
+    <h3>Infrastructure Development</h3>
+    <p>Rwanda · Civil Engineering</p>
+  </div>
+</div>
+
   </div>
  </div>
 </section>
