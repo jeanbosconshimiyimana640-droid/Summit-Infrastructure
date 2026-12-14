@@ -335,24 +335,6 @@ footer b{color:var(--gold)}
 </footer>
 
 <a class="wa" id="waBtn" href="#" aria-label="Chat on WhatsApp">WA</a>
-
-/* EDIT THESE TWO LINES: WhatsApp number in international format, digits only (Rwanda = 250...) */
-var WHATSAPP = "250791380316";
-var YEAR = new Date().getFullYear();
-document.querySelector(".y").textContent = "© " + YEAR;
-document.getElementById("waBtn").href = "https://wa.me/" + WHATSAPP;
-document.getElementById("quoteForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  var t = "Hello Summit Infrastructure Ltd,\n" +
-    "Name: " + document.getElementById("name").value + "\n" +
-    "Phone: " + document.getElementById("phone").value + "\n" +
-    "Service: " + document.getElementById("service").value + "\n" +
-    "Message: " + document.getElementById("msg").value;
-  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t), "_blank");
-});
-document.querySelectorAll("nav a").forEach(function(a){
-  a.addEventListener("click", function(){ document.getElementById("menu-toggle").checked = false; });
-});
 </script>
 </body>
 </html>
