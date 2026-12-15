@@ -32,7 +32,6 @@ h2{font-size:2rem;margin-bottom:12px}
 .btn:hover{background:#b3841f;border-color:#b3841f}
 .btn.ghost{background:transparent;color:#fff;border-color:#fff}
 .btn.ghost:hover{background:#fff;color:var(--navy)}
-
 /* NAV */
 header{position:sticky;top:0;z-index:50;background:var(--navy);box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
@@ -142,6 +141,14 @@ footer b{color:var(--gold)}
  #menu-toggle:checked ~ nav ul{display:flex}
  section{padding:56px 0}
  .row{grid-template-columns:1fr}
+}
+
+/* Ifoto ya saveya: umutwe ntucike, kandi igaragare neza */
+.slides div:first-child{background-position:center top}
+.shade{background:linear-gradient(90deg,rgba(11,37,69,.95),rgba(11,37,69,.75) 48%,rgba(11,37,69,.08) 75%)}
+@media(max-width:900px){
+ .slides div:first-child{background-position:85% top}
+ .shade{background:rgba(11,37,69,.72)}
 }
 </style>
 </head>
@@ -379,6 +386,7 @@ footer b{color:var(--gold)}
 <script>
 /* ===== AMAFOTO AHINDURANYA: hindura cyangwa wongeremo amafoto hano ===== */
 var PHOTOS = [
+  "saveya.jpg",
   "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600",
   "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600",
   "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1600"
