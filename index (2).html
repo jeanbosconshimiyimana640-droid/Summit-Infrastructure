@@ -145,10 +145,11 @@ footer b{color:var(--gold)}
 }
 
 /* Ifoto ya saveya: umutwe ntucike, kandi igaragare neza */
-.slides div:first-child{background-position:center top}
+.slides div:first-child,.slides div:nth-child(2){background-position:center top}
 .shade{background:linear-gradient(90deg,rgba(11,37,69,.95),rgba(11,37,69,.75) 48%,rgba(11,37,69,.08) 75%)}
 @media(max-width:900px){
- .slides div:first-child{background-position:85% top}
+ .slides div:first-child{background-position:87% top}
+ .slides div:nth-child(2){background-position:85% top}
  .shade{background:rgba(11,37,69,.72)}
 }
 </style>
@@ -403,6 +404,7 @@ footer b{color:var(--gold)}
 <script>
 /* ===== AMAFOTO AHINDURANYA: hindura cyangwa wongeremo amafoto hano ===== */
 var PHOTOS = [
+  "bosco.jpg",
   "saveya.jpg",
   "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600",
   "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600",
